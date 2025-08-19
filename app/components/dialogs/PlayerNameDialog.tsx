@@ -33,7 +33,9 @@ export default function PlayerNameDialog(props: PlayerNameDialogProps) {
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Enter") {
-      handleSubmit();
+      event.preventDefault();
+      event.stopPropagation();
+      onOk(name);
     }
   }
 
