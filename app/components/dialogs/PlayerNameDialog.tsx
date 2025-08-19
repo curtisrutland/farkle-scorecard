@@ -1,5 +1,5 @@
-// "use client";
-import { useState, ChangeEvent, useEffect } from "react";
+"use client";
+import { useState, ChangeEvent, useEffect, KeyboardEvent } from "react";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Dialog from "@mui/material/Dialog";
@@ -31,6 +31,12 @@ export default function PlayerNameDialog(props: PlayerNameDialogProps) {
     if (open) setName(playerName);
   }, [open]);
 
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Enter") {
+      handleSubmit();
+    }
+  }
+
   return (
     <Dialog open={open} onClose={onCancel} fullWidth>
       <DialogTitle>Player Name</DialogTitle>
@@ -44,6 +50,7 @@ export default function PlayerNameDialog(props: PlayerNameDialogProps) {
           margin="dense"
           value={name}
           onChange={handleNameChange}
+          onKeyDown={handleKeyDown}
         />
       </DialogContent>
       <DialogActions>
