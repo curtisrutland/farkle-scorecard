@@ -27,9 +27,9 @@ export default function PlayerNameDialog(props: PlayerNameDialogProps) {
     onOk(name);
   }
 
-  // useEffect(() => {
-  //   if (open) setName(playerName);
-  // }, [open]);
+  useEffect(() => {
+    if (open) setName(playerName);
+  }, [open]);
 
   return (
     <Dialog open={open} onClose={onCancel} fullWidth>
@@ -39,7 +39,7 @@ export default function PlayerNameDialog(props: PlayerNameDialogProps) {
         <TextField
           fullWidth
           autoFocus
-          // onFocus={(e) => e.target.select()}
+          onFocus={(e) => e.target.select()}
           required
           margin="dense"
           value={name}
